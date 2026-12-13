@@ -28,7 +28,7 @@ A parent or legal guardian can open a children's savings account for a child you
 - To open a children's savings account, bring the parent's or guardian's ID and the child's birth certificate or ID with the child's personal identification number (OIB).
 - A children's savings account is opened at a branch, with the parent or guardian present.
 - Children's savings interest rate: 1.00% per year, without a minimum deposit.
-- The parent or guardian manages the children's savings account until the child turns 18. After that, the child takes over the account.
+- The child is the owner of the children's savings account. The parent or guardian manages it until the child turns 18, and after that the child manages it alone.
 - Regular monthly deposits to a children's savings account can be set up with a standing order. Relatives can also deposit money into it.
 
 ## Deposit insurance

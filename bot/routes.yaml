@@ -51,6 +51,7 @@ routes:
       - What is the fee for sending money abroad?
       - How do I make a payment to a bank account in the USA?
       - Can I send an instant payment on a weekend?
+      - Does the bank offer instant payments?
       - How long does a SEPA transfer take to arrive?
       - What details do I need to transfer money to someone?
       - I want to set up a standing order for my rent
@@ -72,6 +73,7 @@ routes:
       - I want to open a savings account
       - What interest do I get on my savings?
       - How does a term deposit work?
+      - What interest rate do you pay on a term deposit?
       - How can I start saving money for my kid?
       - Can I withdraw my term deposit before it matures?
       - Are my savings insured?
@@ -94,6 +96,7 @@ routes:
       - What is the daily spending limit on my debit card?
       - How do I raise my card limit?
       - My card was declined, did I hit my limit?
+      - Why does my card keep getting declined when I pay?
       - Can I change the limit for online purchases?
       - What is the maximum contactless payment without a PIN?
       - I need a higher withdrawal limit while I travel abroad
