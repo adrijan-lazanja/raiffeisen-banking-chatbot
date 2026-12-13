@@ -3,7 +3,8 @@ welcome:
   name: Welcome
   message: >
     Welcome! I am a demo banking assistant. I can help with card blocking,
-    loan information, account-data limitations or connecting you to a human agent.
+    card limits, loan information, savings, payments and transfers,
+    account-data limitations or connecting you to a human agent.
 
 routes:
   - id: card_blocking
@@ -36,6 +37,69 @@ routes:
       - Am I eligible for a loan?
     response_style: >
       Explain loan information clearly and mention that exact eligibility depends on bank assessment.
+
+  - id: payments_transfers
+    name: Payments and Transfers
+    description: >
+      User asks how to send money: domestic, SEPA, SEPA Instant or international
+      transfers, their fees, processing times and required recipient details, or
+      how to create, change or cancel a standing order.
+    type: rag
+    corpus:
+      - corpus/payments_transfers.md
+    examples:
+      - What is the fee for sending money abroad?
+      - How do I make a payment to a bank account in the USA?
+      - Can I send an instant payment on a weekend?
+      - How long does a SEPA transfer take to arrive?
+      - What details do I need to transfer money to someone?
+      - I want to set up a standing order for my rent
+      - How can I cancel or modify a standing order?
+      - Until what time do payments go out today?
+    response_style: >
+      Be concise and practical. Quote fees, limits and processing times exactly as
+      stated in the knowledge base.
+
+  - id: savings_accounts
+    name: Savings and Deposits
+    description: >
+      User asks about saving money: savings accounts, term deposits, interest rates
+      on savings, children's savings accounts, early withdrawal or deposit insurance.
+    type: rag
+    corpus:
+      - corpus/savings.md
+    examples:
+      - I want to open a savings account
+      - What interest do I get on my savings?
+      - How does a term deposit work?
+      - How can I start saving money for my kid?
+      - Can I withdraw my term deposit before it matures?
+      - Are my savings insured?
+      - Which savings option gives the best interest rate?
+    response_style: >
+      Be clear and helpful. Quote interest rates and conditions exactly as stated in
+      the knowledge base and do not promise returns that are not listed there.
+
+  - id: card_limits
+    name: Card Limits
+    description: >
+      User asks about card limits: daily ATM withdrawal limits, card and online
+      payment limits, contactless limits, changing or temporarily increasing limits,
+      payments declined because of a limit, or the credit card limit.
+    type: rag
+    corpus:
+      - corpus/card_limits.md
+    examples:
+      - How much cash can I take out of an ATM in one day?
+      - What is the daily spending limit on my debit card?
+      - How do I raise my card limit?
+      - My card was declined, did I hit my limit?
+      - Can I change the limit for online purchases?
+      - What is the maximum contactless payment without a PIN?
+      - I need a higher withdrawal limit while I travel abroad
+    response_style: >
+      Be concise. State the exact limit values from the knowledge base and explain
+      how the customer can change them in mobile banking.
 
   - id: account_balance
     name: Account Balance
@@ -132,4 +196,5 @@ fallback:
   id: fallback
   response: >
     I am not sure which banking topic this belongs to. Could you rephrase your question
-    or ask about card blocking, loans, account balance, or general banking help?
+    or ask about card blocking, card limits, loans, savings, payments and transfers,
+    account balance, or general banking help?
