@@ -8,8 +8,7 @@ Rješenje tri zadatka iz `CANDIDATE_GUIDE.md`. Sve promjene u kodu bota nalaze s
 docker compose up --build
 ```
 
-Kad API proradi (`http://localhost:8000/health` vrati `{"status":"ok"}`).
-Chatbot je dostupan na `http://localhost:5173`.
+Kad API proradi (`http://localhost:8000/health` vrati `{"status":"ok"}`), chatbot je dostupan na `http://localhost:5173`.
 
 ### Jedina promjena izvan `bot/`: Dockerfile
 
@@ -101,7 +100,9 @@ Svaka prijava zapisana je i u `action_result` poruke pa se vidi u Historyju i u 
 
 Igra se može ponovno pokrenuti na dva načina:
 - promijeniti `game_id` u `routes.yaml` i pokrenuti `docker compose restart api`. Stari podaci ostaju spremljeni pod starim ID-om.
--  ```bash
+- obrisati podatke postojeće igre:
+
+  ```bash
   docker compose exec redis redis-cli DEL prize_game:najbrzi_prst_2026:entries prize_game:najbrzi_prst_2026:participants
   ```
 
