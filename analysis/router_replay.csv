@@ -1,0 +1,29 @@
+message,occurrences,recorded_routes,original_route,original_confidence,current_route,current_confidence
+Can I apply for a personal loan?,2,loan_info=2,loan_info,0.78,loan_info,0.78
+Can I open a savings account for my child?,2,fallback=2,fallback,0.486,savings_accounts,0.84
+Can a bank employee call me?,3,agent_handoff=3,agent_handoff,0.775,agent_handoff,0.775
+Did my salary arrive today?,3,account_balance=3,account_balance,0.948,account_balance,0.948
+Do you support instant SEPA payments?,2,fallback=2,fallback,0.494,payments_transfers,0.663
+Goodbye and thank you.,2,account_balance=2,small_talk,0.909,small_talk,0.909
+Hello!,4,small_talk=4,small_talk,0.918,small_talk,0.918
+How do I change my standing order?,2,fallback=2,fallback,0.514,payments_transfers,0.877
+How do you decide if I am eligible for a loan?,3,loan_info=3,loan_info,0.905,loan_info,0.905
+How much does an international transfer cost?,2,fallback=2,fallback,0.525,payments_transfers,0.707
+I lost my debit card.,3,card_blocking=3,card_blocking,0.865,card_blocking,0.865
+I need to speak to a human agent.,4,agent_handoff=3; small_talk=1,agent_handoff,0.879,agent_handoff,0.879
+"I want a real person, please.",2,fallback=2,agent_handoff,0.932,agent_handoff,0.932
+I would like information about a personal loan.,10,loan_info=10,loan_info,0.796,loan_info,0.796
+Increment my Redis demo counter and tell me its value.,10,redis_counter=10,redis_counter,0.791,redis_counter,0.791
+"My card was stolen, block it now!",4,card_blocking=4,card_blocking,0.875,card_blocking,0.875
+Show my five latest transactions.,3,account_balance=3,account_balance,0.896,account_balance,0.896
+Someone stole my credit card.,3,loan_info=3,card_blocking,0.869,card_blocking,0.869
+Thanks for your help.,3,small_talk=3,small_talk,0.874,small_talk,0.874
+There are transactions on my card that I did not make.,3,card_blocking=3,card_blocking,0.738,card_blocking,0.738
+This bot is not helping. Connect me to support.,3,agent_handoff=2; small_talk=1,agent_handoff,0.758,agent_handoff,0.758
+What documents do I need for a home loan?,5,loan_info=3; fallback=2,loan_info,0.924,loan_info,0.924
+What documents do I need?,10,loan_info=5; small_talk=5,loan_info,0.858,loan_info,0.858
+What is my current account balance?,4,account_balance=4,account_balance,0.923,account_balance,0.923
+What is the daily ATM withdrawal limit?,2,fallback=2,fallback,0.524,card_limits,0.797
+What is the interest rate on a car loan?,3,card_blocking=3,loan_info,0.825,loan_info,0.825
+What is the weather in Zagreb?,10,weather_lookup=10,weather_lookup,1.0,weather_lookup,1.0
+Who are you?,3,small_talk=3,small_talk,1.0,small_talk,1.0
