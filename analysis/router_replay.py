@@ -1,12 +1,3 @@
-"""Replays every distinct user message from the original conversation history
-through the semantic router: once with the original routes and once with the
-current routes (including the routes added in tasks 1 and 2).
-
-Run from the repository root while the app is running and data/app.db holds
-the original 100 conversations:
-
-    docker compose exec -T api uv run python - < analysis/router_replay.py > analysis/router_replay.csv
-"""
 import csv
 import sqlite3
 import sys
@@ -41,7 +32,7 @@ rows = connection.execute(
     "FROM chatmessage ORDER BY conversation_id, created_at"
 ).fetchall()
 
-# Pair every user message with the route of the assistant reply that follows it.
+# Svako pitanje spajam s rutom odgovora koji dolazi nakon njega.
 recorded_routes: dict[str, Counter] = defaultdict(Counter)
 for (conversation_id, role, content, _), next_row in zip(rows, rows[1:]):
     if role == "user" and next_row[0] == conversation_id and next_row[1] == "assistant":
