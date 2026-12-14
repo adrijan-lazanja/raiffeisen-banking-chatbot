@@ -4,7 +4,8 @@ welcome:
   message: >
     Welcome! I am a demo banking assistant. I can help with card blocking,
     card limits, loan information, savings, payments and transfers,
-    account-data limitations or connecting you to a human agent.
+    account-data limitations, the "Najbrži prst" prize game or connecting you
+    to a human agent.
 
 routes:
   - id: card_blocking
@@ -194,6 +195,60 @@ routes:
         location_name: Zagreb
         latitude: 45.8150
         longitude: 15.9819
+
+  - id: prize_game_entry
+    name: Prize Game Entry
+    description: >
+      User clearly wants to enter, join or sign up for the "Najbrži prst"
+      (Fastest Finger) prize game.
+    type: static
+    examples:
+      - I want to enter the prize game
+      - Sign me up for the Fastest Finger contest
+      - Count me in for the giveaway
+      - I would like to participate in the Najbrži prst prize game
+      - Register me for the prize draw
+      - Enter me into the competition, I want to win the car
+      - Let me take part in the game
+    # Shown only if the action fails without a result (timeout, crash or Redis
+    # error), so the user is never promised a prize that was not recorded.
+    static_response: >
+      Your prize game entry could not be confirmed because of a technical problem,
+      so no prize can be promised right now. Please try again in a few moments.
+      Trying again will not create a duplicate entry.
+    on_enter:
+      script: actions/prize_game_entry.py
+      timeout_seconds: 5
+      config:
+        game_id: najbrzi_prst_2026
+        prizes:
+          - Passenger car
+          - Laptop
+          - Mobile phone
+          - Keychain
+          - Keychain
+          - Keychain
+
+  - id: prize_game_info
+    name: Prize Game Information
+    description: >
+      User asks about the "Najbrži prst" (Fastest Finger) prize game without asking
+      to enter it: rules, prizes, who can take part, duration or data protection.
+    type: rag
+    corpus:
+      - corpus/pravila_nagradne_igre_najbrzi_prst.md
+    examples:
+      - What are the rules of the prize game?
+      - What prizes can I win in the Fastest Finger game?
+      - How does the Najbrži prst contest work?
+      - Who is allowed to take part in the giveaway?
+      - When does the prize game end?
+      - Do I have to buy something to participate in the prize game?
+    response_style: >
+      Always answer in English, even though the rules document is written in Croatian,
+      and summarise the relevant rules briefly. If the user wants to take part, tell them to say clearly that they want
+      to enter the game. Do not say that the user has entered and do not state how
+      many prizes are still available.
 
 fallback:
   id: fallback
