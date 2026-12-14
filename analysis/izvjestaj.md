@@ -143,7 +143,7 @@ Svih 10 drugih pitanja glasi „What documents do I need?” i dolaze nakon pita
 
 ### 6.4 Ograničenja podataka i pretpostavke
 
-- Podaci nisu vjerodostojni. Ima samo 28 različitih pitanja u 110, a neke kategorije imaju 2–5 slučajeva. Postoci su zato samo okvirni.
+- Podaci nisu iz stvarnih situacija i malo ih je. Ima samo 28 različitih pitanja u 110, a neke kategorije imaju 2–5 slučajeva. Postoci su zato samo okvirni.
 - Podaci ne odgovaraju konfiguraciji u repozitoriju. Tekstovi statičkih odgovora i poruka o predaji razlikuju se od onih u `routes.yaml`, a 6 odgovora na RAG rutama nema nijedan dohvaćeni dokument, iako trenutni kod uvijek dohvaća dokumente.
 - Vremena su umjetna: razgovori počinju otprilike svakih 13 sati, a prvo pitanje uvijek stiže točno 12 sekundi nakon početka. Zato nisam analizirao doba dana.
 - Ne spremaju se sigurnost routera, trajanje odgovora ni stvarni status predaje agentu, a status `closed` se nikad ne koristi.
