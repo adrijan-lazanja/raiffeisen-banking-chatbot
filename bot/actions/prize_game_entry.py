@@ -8,11 +8,7 @@ from core.actions_sdk import ActionInput, ActionResult, get_redis_client, run_ac
 
 GAME_NAME = 'the "Najbrži prst" (Fastest Finger) prize game'
 
-# Runs atomically inside Redis, so concurrent entries cannot interleave between
-# the "already entered?" check, the position assignment and the write.
-# KEYS[1]: hash identity alias -> entry position
-# KEYS[2]: list of entries in the order they were recorded
-# ARGV: user_id, username, conversation_id, prize_1 ... prize_n
+# Redis izvršava skriptu atomski pa se istodobne prijave ne mogu ispreplesti.
 ENTER_GAME_SCRIPT = """
 local participants_key = KEYS[1]
 local entries_key = KEYS[2]
@@ -88,8 +84,7 @@ def handle(action_input: ActionInput) -> ActionResult:
             ],
         )
     except RedisError as exc:
-        # No message override: the route's static_response tells the user that
-        # the entry could not be confirmed, without promising any prize.
+        # Bez override poruke prikazuje se static_response rute.
         return ActionResult(
             ok=False,
             variables={**variables, "outcome": "technical_error"},

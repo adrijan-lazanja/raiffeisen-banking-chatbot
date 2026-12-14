@@ -210,8 +210,7 @@ routes:
       - Register me for the prize draw
       - Enter me into the competition, I want to win the car
       - Let me take part in the game
-    # Shown only if the action fails without a result (timeout, crash or Redis
-    # error), so the user is never promised a prize that was not recorded.
+    # Prikazuje se samo ako akcija ne uspije.
     static_response: >
       Your prize game entry could not be confirmed because of a technical problem,
       so no prize can be promised right now. Please try again in a few moments.
